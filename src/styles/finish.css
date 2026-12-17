@@ -1,0 +1,876 @@
+dialog {
+  color: var(--ink);
+  border-radius: 16px;
+  box-shadow:
+    0 25px 100px #102a2436,
+    0 1px 5px #102a240c;
+  max-height: min(92dvh, 1100px);
+}
+dialog::backdrop {
+  background: #10262152;
+  backdrop-filter: blur(3px);
+}
+dialog .dlgHead {
+  align-items: flex-start;
+  padding: 21px 25px 17px;
+}
+dialog .dlgHead h1 {
+  font-size: 19px;
+  font-weight: 650;
+}
+.dlgHead p {
+  max-width: 68ch;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.dlgFoot {
+  padding: 14px 24px;
+  background: #fbfcfb;
+}
+.dlgFoot button {
+  min-height: 36px;
+}
+#closeDialog {
+  flex: none;
+}
+.dlgFoot .muted {
+  font-size: 13px;
+}
+#dlgBody {
+  padding: 20px 25px;
+  overscroll-behavior: contain;
+}
+.pickRow:hover,
+.pickRow:has(:checked) {
+  background: #f0f8f4;
+}
+.pickRow input {
+  margin-top: 5px;
+}
+.pickRows {
+  height: 51vh;
+}
+.heading {
+  color: #253c36;
+}
+.pickRow small {
+  line-height: 1.5;
+}
+.findbar input[type='checkbox'] {
+  min-width: 16px;
+}
+.info {
+  color: #54625f;
+  background: #f3f6f4;
+}
+.info.warn {
+  background: #fff1df;
+}
+.dloptions {
+  gap: 9px;
+}
+.dloption:has(:checked) {
+  background: #f2faf6;
+  border-color: #4f9f89;
+}
+.stats,
+.glyphPair {
+  background: #f1f6f3;
+}
+.stats {
+  padding: 16px 18px;
+}
+.stats div {
+  min-width: max-content;
+}
+.stats b {
+  color: #244b43;
+}
+.btnNotes {
+  color: var(--muted);
+}
+.tilegrid {
+  gap: 10px;
+}
+.tile {
+  border-color: #e1e8e4;
+  border-radius: 9px;
+  padding: 8px 9px;
+}
+.tile:enabled:hover {
+  border-color: #91b8a9;
+  background: #f6fbf9;
+}
+.tile .meta {
+  border-top: 1px solid #eff2ef;
+  padding-top: 6px;
+  margin-top: 2px;
+}
+.tile.hit {
+  background: #f2faf6;
+}
+.glyphPair {
+  padding: 16px 12px 12px;
+  gap: 18px;
+  border: 1px solid #e4ebe6;
+}
+.glyphStack {
+  box-shadow: 0 1px 5px #1735290d;
+  background: #fff;
+}
+.glyphPane:last-child .glyphStack {
+  outline: 1px solid #dee9e1;
+}
+.board {
+  background: #f2f6f4;
+}
+.trimBoard {
+  background: #eff4f1;
+}
+.handgrid,
+.gridImport,
+.gridPreview {
+  align-items: start;
+}
+.rightBox {
+  min-width: 0;
+}
+.help p {
+  line-height: 1.9;
+}
+.hotkeys {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px 25px;
+  background: #f2f6f3;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+}
+.hotkeys > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  gap: 9px;
+}
+.hotkeys kbd {
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+  background: white;
+  font-size: 12px;
+  color: #42554f;
+  border: 1px solid #d5ded9;
+  box-shadow: 0 1px 1px #0001;
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+#dlgBody:has(.pickRows) .findbar {
+  flex-wrap: wrap;
+}
+.findbar input[type='search'],
+.findbar select {
+  min-height: 38px;
+}
+.dloption {
+  line-height: 1.55;
+}
+#dialog .gridPreview > div {
+  min-width: 0;
+}
+@media (min-width: 1650px) and (min-height: 950px) {
+  :root {
+    --railW: 80px;
+    --bar: 70px;
+    --toolH: 58px;
+    --footH: 37px;
+  }
+  #text {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .slider {
+    min-height: 44px;
+  }
+  .styleCards button {
+    padding: 11px 4px 10px;
+  }
+  .styleCards canvas {
+    height: 43px;
+  }
+  .styleCards {
+    gap: 11px;
+  }
+  .blockTitle {
+    margin-bottom: 15px;
+  }
+}
+@media (max-width: 1270px) {
+  :root {
+    --railW: 67px;
+    --pad: 18px;
+    --side: 330px;
+    --bar: 60px;
+    --toolH: 50px;
+    --footH: 33px;
+  }
+  .rail {
+    padding: 13px 6px;
+  }
+  .rail button.on:before {
+    left: -7px;
+  }
+  .rail button {
+    min-height: 60px;
+  }
+  header {
+    padding-right: 18px;
+    gap: 17px;
+  }
+  .currentDoc {
+    gap: 12px;
+  }
+  .toolbar {
+    padding: 0 13px;
+    gap: 5px;
+  }
+  .toolbar .group {
+    gap: 1px;
+  }
+  .toolbar .divider {
+    margin: 0 5px;
+  }
+  .slider {
+    gap: 9px;
+    grid-template-columns: 70px minmax(44px, 1fr) 67px;
+  }
+  .block {
+    padding-left: var(--pad);
+    padding-right: var(--pad);
+  }
+  #guideTool span {
+    display: none;
+  }
+  #guideTool {
+    width: 32px;
+    padding: 0;
+  }
+}
+@media (max-width: 1110px) {
+  :root {
+    --railW: 62px;
+    --side: 315px;
+    --pad: 16px;
+    --bar: 57px;
+  }
+  .toolbar {
+    padding: 0 11px;
+  }
+  .toolbar .divider {
+    margin: 0 3px;
+  }
+  .toolbar .accent {
+    padding: 5px 8px;
+  }
+  .toolbar .group {
+    gap: 0;
+  }
+  #sheetHolder {
+    padding-left: 31px;
+    padding-right: 31px;
+  }
+  footer {
+    padding: 0 15px;
+    gap: 6px;
+  }
+  .footMeta {
+    gap: 8px;
+  }
+  .footTip {
+    font-size: 11px;
+  }
+  header {
+    gap: 16px;
+  }
+  .brand {
+    gap: 10px;
+  }
+  .brand strong {
+    font-size: 18px;
+  }
+  .logo,
+  .logo svg {
+    width: 34px;
+    height: 34px;
+  }
+  .currentDoc {
+    gap: 9px;
+  }
+  .rail {
+    padding: 12px 5px;
+  }
+  .rail button.on:before {
+    left: -6px;
+  }
+  .rail button {
+    font-size: 12px;
+  }
+  .rail button svg {
+    width: 21px;
+    height: 21px;
+  }
+  .styleCards {
+    gap: 7px;
+  }
+  #docNameBtn {
+    max-width: min(28vw, 310px);
+  }
+  #docNameBtn svg:first-child {
+    display: none;
+  }
+  .topActions {
+    gap: 4px;
+  }
+}
+@media (max-width: 960px) {
+  #guideTool,
+  #zoomFit,
+  #focusMode,
+  #backSeed,
+  #collapse {
+    width: 29px;
+  }
+  .tLeft .divider {
+    display: none;
+  }
+  #rewrite {
+    margin-left: 4px;
+  }
+  .toolbar {
+    padding: 0 8px;
+  }
+  .toolbar .icon {
+    width: 29px;
+  }
+  #pageNo,
+  #zoomPct {
+    min-width: 41px;
+  }
+  #docNameBtn {
+    max-width: 240px;
+  }
+  #saveState {
+    display: none;
+  }
+  .footTip {
+    display: none;
+  }
+  .brand strong {
+    font-size: 17px;
+  }
+}
+@media (max-height: 805px) and (min-width: 861px) {
+  :root {
+    --bar: 56px;
+    --toolH: 48px;
+    --footH: 31px;
+  }
+  .block {
+    padding-top: 13px;
+    padding-bottom: 14px;
+  }
+  .blockTitle {
+    margin-bottom: 9px;
+  }
+  .rail {
+    gap: 4px;
+    padding-top: 11px;
+  }
+  .rail button {
+    min-height: 57px;
+    padding: 8px 1px;
+  }
+  .styleCards {
+    margin-bottom: 10px;
+  }
+  .styleCards button {
+    padding: 6px 3px 6px;
+    gap: 2px;
+  }
+  .styleCards canvas {
+    height: 33px;
+  }
+  #text {
+    height: clamp(114px, 21.75dvh, 173px);
+    line-height: 1.76;
+    padding-top: 9px;
+  }
+  .editBase {
+    height: 32px;
+  }
+  .statusLine {
+    min-height: 31px;
+    margin-top: 2px;
+  }
+  .examples {
+    margin-top: 3px;
+  }
+  #inspector .slider {
+    min-height: 36px;
+  }
+  summary {
+    min-height: 34px;
+  }
+  .disclosure {
+    margin-top: 8px;
+  }
+  .checkSwitch {
+    min-height: 36px;
+  }
+  .blockTitle h2 {
+    font-size: 15px;
+  }
+  .block.handwriting {
+    padding-top: 12px;
+  }
+}
+@media (max-height: 662px) and (min-width: 861px) {
+  :root {
+    --bar: 53px;
+    --toolH: 45px;
+    --footH: 30px;
+  }
+  #text {
+    height: 119px;
+  }
+  .blockTitle {
+    margin-bottom: 7px;
+  }
+  .block {
+    padding-top: 11px;
+    padding-bottom: 12px;
+  }
+  .rail {
+    padding-top: 8px;
+  }
+  .rail button {
+    gap: 4px;
+    min-height: 54px;
+  }
+  .styleCards canvas {
+    height: 29px;
+  }
+  .styleCards button {
+    padding-top: 4px;
+    padding-bottom: 5px;
+  }
+  #inspector .slider {
+    min-height: 34px;
+  }
+  .disclosure {
+    margin-top: 6px;
+  }
+}
+@media (max-width: 860px) {
+  :root {
+    --bar: 55px;
+    --toolH: 44px;
+    --footH: 30px;
+    --pad: 20px;
+  }
+  body {
+    overflow: auto;
+  }
+  header {
+    gap: 10px;
+    padding: 0 14px;
+    position: sticky;
+    top: 0;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand strong {
+    font-size: 16px;
+  }
+  .logo,
+  .logo svg {
+    width: 32px;
+    height: 32px;
+  }
+  .topActions button {
+    font-size: 12px;
+    padding: 6px 10px;
+    min-height: 32px;
+    gap: 5px;
+  }
+  #exportBtn {
+    padding: 7px 12px;
+    min-height: 34px;
+  }
+  .currentDoc {
+    overflow: visible;
+    gap: 5px;
+  }
+  .currentDoc > .divider {
+    height: 17px;
+  }
+  #docNameBtn {
+    font-size: 13px;
+    max-width: 31vw;
+    padding: 4px 6px;
+  }
+  #layout,
+  body.narrowPanel #layout {
+    min-height: 0;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .rail {
+    order: 2;
+    flex-direction: row;
+    padding: 6px 9px;
+    gap: 4px;
+    justify-content: space-between;
+    overflow-x: auto;
+    overscroll-behavior: contain;
+    position: sticky;
+    top: var(--bar);
+    z-index: 5;
+  }
+  .rail .railEnd,
+  .rail .railRule {
+    display: none;
+  }
+  .rail button {
+    flex-direction: row;
+    min-height: 39px;
+    flex: 1 1 auto;
+    min-width: 45px;
+    padding: 5px 4px;
+    gap: 6px;
+    width: auto;
+    border-radius: 8px;
+  }
+  .rail button.on:before {
+    display: none;
+  }
+  .rail button svg {
+    height: 18px;
+    width: 18px;
+  }
+  #studio {
+    order: 1;
+    height: 55dvh;
+    min-height: 316px;
+    max-height: 700px;
+  }
+  .toolbar {
+    padding: 0 12px;
+  }
+  #inspector {
+    order: 3;
+    min-height: initial;
+    display: block;
+    border: 0;
+    padding-bottom: 25px;
+  }
+  .sidePanel {
+    overflow: visible;
+    padding-bottom: 0;
+  }
+  .sideEnd {
+    padding-bottom: 8px;
+  }
+  #sheetHolder {
+    padding: 16px 15px;
+  }
+  .footTip {
+    display: flex;
+  }
+  #ruleX,
+  #ruleY,
+  #collapse,
+  #collapse + .divider {
+    display: none;
+  }
+  .toolbar .group {
+    gap: 3px;
+  }
+  #rewrite {
+    margin-left: 0;
+  }
+  #guideTool {
+    padding: 0;
+  }
+  #text {
+    height: 170px;
+  }
+  .slider {
+    min-height: 42px;
+  }
+  .styleCards canvas {
+    height: 42px;
+    max-width: 113px;
+  }
+  #inspector .slider {
+    grid-template-columns: 75px minmax(48px, 1fr) 70px;
+    gap: 15px;
+  }
+  body.focused {
+    overflow: hidden;
+  }
+  body.focused #studio {
+    height: 100dvh;
+    max-height: none;
+  }
+  .dlgFoot {
+    padding: 12px 16px;
+  }
+  dialog .dlgHead {
+    padding: 16px 18px 14px;
+  }
+  #dlgBody {
+    padding: 16px 18px;
+  }
+  .dlgHead h1 {
+    font-size: 17px;
+  }
+  #dialog {
+    max-height: 94dvh;
+  }
+  .gridPreview svg {
+    max-height: 31vh;
+  }
+  .findbar select {
+    max-width: min(100%, 350px);
+  }
+}
+@media (max-width: 600px) {
+  :root {
+    --bar: 51px;
+    --pad: 16px;
+    --toolH: 42px;
+    --footH: 27px;
+  }
+  .footTip,
+  .currentDoc {
+    display: none;
+  }
+  #quickBackup span {
+    display: none;
+  }
+  #quickBackup {
+    padding: 5px 8px;
+  }
+  .rail {
+    padding: 5px 6px;
+    gap: 2px;
+  }
+  .rail button {
+    flex-direction: column;
+    gap: 3px;
+    font-size: 11px;
+    min-height: 47px;
+    min-width: 43px;
+    padding: 5px 2px;
+  }
+  .toolbar {
+    padding: 0 7px;
+    gap: 2px;
+  }
+  #pager {
+    order: 0;
+  }
+  .toolbar .group {
+    gap: 0;
+  }
+  .toolbar .icon {
+    width: 28px;
+  }
+  #zoomFit,
+  #guideTool,
+  #focusMode,
+  #backSeed {
+    width: 28px;
+  }
+  #rewrite {
+    font-size: 12px;
+    padding: 4px 7px;
+    gap: 5px;
+  }
+  .toolbar .icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .toolbar .divider {
+    margin: 0 2px;
+  }
+  #pageNo,
+  #zoomPct {
+    font-size: 12px;
+    min-width: 37px;
+  }
+  #zoomPct {
+    padding: 0 1px;
+  }
+  #scroll {
+    overscroll-behavior: auto;
+  }
+  footer {
+    padding: 0 12px;
+    font-size: 11px;
+  }
+  .block {
+    padding-top: 15px;
+    padding-bottom: 16px;
+  }
+  .blockTitle {
+    margin-bottom: 10px;
+  }
+  .blockTitle h2 {
+    font-size: 15px;
+  }
+  .dloption {
+    padding: 11px;
+    gap: 8px;
+    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+  .dloption em {
+    grid-column: 2;
+    margin-left: 0;
+  }
+  .dloption small {
+    margin: 2px 0 0;
+  }
+  .stats {
+    gap: 10px 16px;
+    padding: 13px;
+  }
+  .stats b {
+    font-size: 15px;
+  }
+  .hotkeys {
+    grid-template-columns: 1fr;
+  }
+  .dlgFoot {
+    gap: 6px;
+  }
+  .dlgFoot button {
+    padding: 6px 9px;
+    font-size: 12px;
+    min-height: 34px;
+  }
+  .dlgHead p {
+    font-size: 12px;
+  }
+  #dlgBody {
+    padding: 14px 15px;
+  }
+  .dlgHead h1 {
+    font-size: 17px;
+  }
+  .pickRow {
+    grid-template-columns: 16px 1fr 46px;
+    gap: 7px;
+    padding: 10px;
+    font-size: 13px;
+  }
+  .findbar select {
+    max-width: 100%;
+  }
+  .findbar {
+    gap: 8px;
+  }
+}
+@media (max-width: 465px) {
+  .toolbar #rewrite span {
+    font-size: 0;
+  }
+  .toolbar #rewrite span:after {
+    content: '换写法';
+    font-size: 12px;
+  }
+  .toolbar .divider {
+    display: none;
+  }
+  .toolbar .icon,
+  #backSeed,
+  #zoomFit,
+  #guideTool,
+  #focusMode {
+    width: 25px;
+  }
+  .toolbar #pager .icon {
+    width: 21px;
+  }
+  #pageNo {
+    min-width: 33px;
+  }
+  #zoomPct {
+    min-width: 34px;
+  }
+  #rewrite {
+    padding: 5px 6px;
+    gap: 4px;
+  }
+  #blank {
+    top: 13%;
+  }
+  .footMeta {
+    gap: 8px;
+  }
+  .glyphBar .group {
+    min-width: 0;
+  }
+  .dlgFoot {
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 369px) {
+  #rewrite span {
+    display: none;
+  }
+  #rewrite {
+    width: 30px;
+  }
+  #backSeed {
+    display: none;
+  }
+  .rail button {
+    min-width: 39px;
+  }
+  .brand strong {
+    font-size: 15px;
+  }
+  header {
+    padding: 0 10px;
+  }
+  .topActions {
+    gap: 1px;
+  }
+  .styleCards {
+    gap: 6px;
+  }
+  .dlgFoot button {
+    padding: 6px;
+  }
+  .paperLabel {
+    gap: 3px;
+  }
+}
+@media print {
+  body {
+    overflow: visible !important;
+  }
+  body > *:not(#printArea) {
+    display: none !important;
+  }
+  #printArea {
+    display: block !important;
+  }
+}

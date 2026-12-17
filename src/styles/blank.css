@@ -1,0 +1,173 @@
+#blank {
+  top: clamp(44px, 19%, 23vh);
+  gap: 11px;
+  color: #63726e;
+  padding: 0 22px;
+}
+#blank .welcomeMark {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: #edf7f3;
+  border: 1px solid #dfefea;
+  margin-bottom: 6px;
+}
+#blank .welcomeMark svg {
+  margin: 0;
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.5;
+}
+#blank b {
+  font-size: 21px;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  font-weight: 650;
+}
+#blank #blankText {
+  max-width: 310px;
+  line-height: 1.85;
+  color: #64736f;
+}
+#blank .blankButtons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+#blank .blankButtons button {
+  margin-top: 0;
+  min-height: 37px;
+  padding: 8px 20px;
+  font-weight: 600;
+}
+#blank .blankButtons button.strong {
+  color: #fff;
+  background: var(--green);
+}
+#blank .blankButtons button.strong:hover {
+  background: #085d50;
+}
+#blank #blankLibrary {
+  margin-top: 0;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  color: #126f60;
+}
+#paper {
+  container-type: inline-size;
+}
+@container (max-width:360px) {
+  #blank {
+    top: 12%;
+    gap: 6px;
+    padding: 0 12px;
+  }
+  #blank .welcomeMark {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+  }
+  #blank .welcomeMark svg {
+    width: 25px;
+    height: 25px;
+  }
+  #blank b {
+    font-size: 16px;
+  }
+  #blank #blankText {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  #blank .blankButtons {
+    margin-top: 4px;
+    gap: 6px;
+  }
+  #blank .blankButtons button {
+    font-size: 12px;
+    padding: 6px 10px;
+    min-height: 30px;
+  }
+}
+@container (max-width:205px) {
+  #blank .welcomeMark,
+  #blank #blankText {
+    display: none;
+  }
+  #blank .blankButtons {
+    flex-direction: column;
+  }
+}
+#stripInput {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--line, #d9e2df);
+  border-radius: 8px;
+  font-size: 15px;
+  min-width: 0;
+}
+#stripCanvas {
+  display: block;
+  width: 100%;
+  border: 1px solid #dce6e2;
+  background: #fff;
+  border-radius: 9px;
+  margin-bottom: 12px;
+  min-height: 90px;
+  max-height: 180px;
+  object-fit: contain;
+}
+#libraryPreview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+  max-height: 300px;
+  overflow: auto;
+}
+#libraryPreview > div {
+  background: #fff;
+  border: 1px solid #dae6e1;
+  border-radius: 8px;
+  text-align: center;
+  padding: 4px 5px;
+  color: #50635c;
+  font-size: 12px;
+}
+#libraryPreview canvas {
+  display: block;
+  width: min(100%, 76px);
+  margin: 0 auto;
+}
+#libraryCount {
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+#libraryAxis {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 13px;
+}
+#libraryAxis select {
+  min-width: 170px;
+}
+#libraryAxis input {
+  width: 90px;
+}
+#saveLibraryBtn[disabled] {
+  opacity: 0.48;
+}
+#dialog[data-view='strip'] .slider {
+  margin: 15px 0 0;
+}
+#dialog[data-view='strip'] input[type='range'] {
+  width: 100%;
+}

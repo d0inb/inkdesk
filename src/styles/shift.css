@@ -1,0 +1,350 @@
+/* Paper margins, translating the writable rectangle, and physical position checks */
+#page .diagram {
+  gap: 15px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+}
+#page .diagram svg {
+  width: 89px;
+}
+#page #margs {
+  font-size: 12px;
+  white-space: pre-line;
+  color: #4b675e;
+  font-variant-numeric: tabular-nums;
+}
+#page .diagram b {
+  margin-top: 9px;
+}
+.shiftPanel {
+  margin: 0 0 6px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+}
+.shiftPanel .slider label {
+  font-weight: 600;
+  color: #23483e;
+}
+#r_shiftX {
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 0.6px),
+      #67847b calc(50% - 0.6px),
+      #67847b calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      to right,
+      #e2eae6 min(50%, var(--p)),
+      #1a856d min(50%, var(--p)),
+      #1a856d max(50%, var(--p)),
+      #e2eae6 max(50%, var(--p))
+    );
+}
+#r_shiftX:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.shiftChoices {
+  display: grid;
+  grid-template-columns: 1fr 0.84fr 1fr;
+  gap: 6px;
+  margin-top: 5px;
+}
+.shiftChoices button {
+  background: #fff;
+  border-radius: 7px;
+  gap: 4px;
+  padding: 4px 6px;
+  min-height: 32px;
+  font-size: 13px;
+  color: #3f5d54;
+}
+.shiftChoices .ic {
+  height: 15px;
+  width: 15px;
+}
+.shiftChoices button[aria-pressed='true'],
+.shiftChoices button[aria-pressed='true']:hover {
+  background: #e3f2ec;
+  border-color: #9bcdbd;
+  color: #075e4d;
+  font-weight: 600;
+}
+.shiftCaption,
+.shiftTest p {
+  font-size: 12px;
+  color: #667872;
+  line-height: 1.6;
+  margin: 8px 0 0;
+}
+.shiftTest {
+  margin: 8px 0 12px;
+  padding: 10px 12px 12px;
+  border: 1px solid #dae5df;
+  background: #f9fbfa;
+  border-radius: 9px;
+}
+.shiftTest b {
+  font-size: 13px;
+  color: #304d43;
+  font-weight: 600;
+}
+#shiftProof {
+  padding: 3px 1px;
+  gap: 4px;
+}
+#inkClearance {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #21423a;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.shiftTest p {
+  margin-top: 4px;
+}
+.shiftTest p.warn {
+  color: #a04f22;
+}
+.shiftExport {
+  font-size: 12px;
+  margin: 10px 0 0;
+  line-height: 1.65;
+}
+#dialog[data-view='shiftProof'] {
+  width: min(655px, 94vw);
+}
+.shiftSteps {
+  display: flex;
+  width: 100%;
+  background: #edf3f0;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 10px;
+}
+.shiftSteps button {
+  flex: 1;
+  min-height: 34px;
+  font-size: 14px;
+  color: #637770;
+  background: transparent;
+  border-color: transparent;
+}
+.shiftSteps button.on,
+.shiftSteps button.on:hover {
+  background: #fff;
+  color: var(--deep);
+  border: 1px solid #deebe5;
+  box-shadow: 0 1px 4px #18342b0c;
+  font-weight: 600;
+}
+.shiftExample {
+  display: grid;
+  grid-template-columns: 34% minmax(0, 1fr);
+  gap: 23px;
+  margin: 19px 0;
+  align-items: center;
+}
+.shiftFigure {
+  min-width: 0;
+  text-align: center;
+}
+.shiftSample {
+  height: clamp(185px, 26vh, 255px);
+  background: #edf1ef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dee7e2;
+  border-radius: 9px;
+  padding: 10px;
+}
+.shiftSample canvas {
+  display: block;
+  height: auto;
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  box-shadow: 0 2px 7px #08261c1f;
+}
+.shiftFigure small {
+  font-size: 11px;
+  display: block;
+  color: #667872;
+  margin: 7px 0 0;
+}
+.shiftMeasure h3 {
+  font-size: 16px;
+  margin: 0 0 9px;
+  color: #243832;
+}
+.shiftValues {
+  color: #006e5b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.shiftMeasure ol {
+  padding: 0 0 0 18px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #43564e;
+}
+.shiftMeasure li {
+  padding-inline-start: 2px;
+  margin-bottom: 7px;
+}
+.shiftMeasure li:last-child {
+  margin-bottom: 0;
+}
+.shiftMeasure li::marker {
+  color: #2c6a57;
+  font-weight: 600;
+}
+.proofFormat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 0 3px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.proofFormat select {
+  border: 1px solid var(--edge);
+  font-size: 13px;
+  min-width: 0;
+  border-radius: 7px;
+  padding: 7px 10px;
+  background: #fff;
+}
+.proofAdvice {
+  font-size: 12px;
+  line-height: 1.75;
+  color: #5f706a;
+  margin: 9px 0 0;
+}
+@media (max-width: 542px) {
+  .shiftExample {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin: 12px 0;
+  }
+  .shiftSample {
+    height: 150px;
+  }
+  .shiftSteps button {
+    font-size: 13px;
+  }
+  .shiftChoices button {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+}
+@media (min-width: 543px) and (max-height: 711px) {
+  .shiftExample {
+    gap: 16px;
+    margin: 11px 0;
+  }
+  .shiftSample {
+    height: 162px;
+  }
+  .shiftMeasure ol {
+    line-height: 1.58;
+  }
+  .shiftMeasure li {
+    margin-bottom: 5px;
+  }
+  .proofFormat {
+    padding-top: 9px;
+  }
+  #dialog[data-view='shiftProof'] :is(.dlgHead, .dlgFoot) {
+    padding-block: 12px;
+  }
+}
+
+.paperPresets,
+.marginPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.paperPresets {
+  margin: 0 0 12px;
+}
+.paperPresets button {
+  border-radius: 7px;
+  padding: 5px;
+  font-size: 13px;
+  min-height: 32px;
+}
+.paperPresets button[aria-pressed='true'] {
+  background: #e4f3ec;
+  color: #065b4d;
+  border-color: #a5d0c1;
+  font-weight: 600;
+}
+.marginPair {
+  margin: 0 0 4px;
+}
+.marginPair label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  font-size: 13px;
+  color: #40574e;
+  white-space: nowrap;
+}
+.marginPair label span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 67px;
+  height: 29px;
+  border: 1px solid #dce5e0;
+  color: #687972;
+  font-size: 11px;
+  border-radius: 6px;
+  padding: 0 6px;
+  background: #fff;
+}
+.marginPair input[type='number'] {
+  font:
+    13px 'Segoe UI',
+    sans-serif;
+  color: #183830;
+  min-width: 0;
+  flex: 1;
+  width: 30px;
+  padding: 0 1px;
+  border: none;
+  outline: none;
+  background: none;
+  text-align: right;
+  appearance: textfield;
+}
+.marginPair input::-webkit-inner-spin-button,
+.marginPair input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.marginPair label span:focus-within {
+  border-color: #458e7c;
+  box-shadow: 0 0 0 2px #16765118;
+}
+#page .shiftCaption {
+  margin-top: 6px;
+}
+#page .diagram {
+  margin-bottom: 11px;
+}
+.shiftTest {
+  margin-top: 5px;
+}

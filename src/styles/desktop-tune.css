@@ -1,0 +1,173 @@
+#margs {
+  white-space: pre-line;
+}
+.blockTitle button,
+.statusLine .link {
+  margin-right: 0;
+  padding-right: 2px;
+}
+.numberBox input[type='number']:focus-visible {
+  outline: 0;
+}
+#dialog.hasPreview {
+  width: min(866px, 94vw);
+}
+.exportGrid {
+  display: grid;
+  grid-template-columns: minmax(197px, 32%) 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+.exportPreview {
+  display: flex;
+  flex-direction: column;
+  background-color: #eef1ef;
+  border-radius: 10px;
+  border: 1px solid #dce4df;
+  min-width: 0;
+  overflow: hidden;
+}
+.exportFrame {
+  flex: 1;
+  min-height: 196px;
+  position: relative;
+  overflow: hidden;
+  background-image: radial-gradient(#7e968c2b 0.7px, transparent 0.9px);
+  background-size: 13px 13px;
+}
+.exportFrame canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: calc(100% - 32px);
+  max-height: calc(100% - 24px);
+  width: auto;
+  height: auto;
+  box-shadow:
+    0 1px 4px #21372f12,
+    0 4px 14px #293f3514;
+  background: #fff;
+}
+.exportCaption {
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+  color: #53635e;
+  font-size: 12px;
+  line-height: 1.4;
+  display: flex;
+  justify-content: center;
+  padding: 2px 8px 12px;
+  text-align: center;
+}
+.exportGrid .dloption small {
+  line-height: 1.6;
+}
+.exportGrid .dloption {
+  gap: 12px;
+}
+.exportGrid .dloption em {
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+}
+.exportNote {
+  background: #f7f8f7;
+}
+.stats div:not(:first-child) {
+  border-left: 1px solid #dbe4e0;
+  padding-left: 20px;
+}
+.stats {
+  padding: 14px 18px;
+  gap: 15px;
+}
+@media (min-width: 861px) and (max-width: 945px) {
+  .toolbar .tLeft {
+    gap: 0;
+  }
+  #rewrite span {
+    font-size: 0;
+  }
+  #rewrite span:after {
+    content: '换写法';
+    font-size: 12px;
+  }
+  .toolbar {
+    gap: 2px;
+    padding: 0 7px;
+  }
+}
+@media (max-width: 805px) {
+  .exportGrid {
+    grid-template-columns: minmax(166px, 29%) minmax(0, 1fr);
+    gap: 13px;
+  }
+  .exportGrid .dloption {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 4px 8px;
+    padding: 10px 11px;
+  }
+  .exportGrid .dloption em {
+    grid-column: 2;
+    margin: 0;
+    font-size: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .exportGrid {
+    display: flex;
+    flex-direction: column;
+  }
+  .exportPreview {
+    flex: none;
+    display: grid;
+    grid-template-columns: 48% 1fr;
+    align-items: center;
+  }
+  .exportFrame {
+    min-height: 105px;
+  }
+  .exportCaption {
+    padding: 10px 10px 10px 6px;
+  }
+  .stats {
+    padding: 12px 10px;
+    gap: 7px 11px;
+  }
+  .stats div {
+    flex: 1 0 auto;
+  }
+  .stats div:not(:first-child) {
+    padding-left: 0;
+    border: 0;
+  }
+  .exportGrid .dloption {
+    padding: 10px 11px;
+    grid-template-columns: 19px minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+  .exportGrid .dloption em {
+    grid-column: auto;
+  }
+  .exportGrid .dloption small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 475px) {
+  .exportGrid .dloption {
+    grid-template-columns: 18px 1fr;
+    gap: 2px 8px;
+  }
+  .exportGrid .dloption em {
+    grid-column: 2;
+  }
+  .stats div:first-child,
+  .stats div:last-child {
+    flex-grow: 0.4;
+  }
+  .stats small {
+    font-size: 11px;
+  }
+  .stats b {
+    font-size: 13px;
+  }
+}

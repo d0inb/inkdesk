@@ -1,0 +1,289 @@
+/* A fixed export location belongs to the app, not the current manuscript. */
+#settings .settingsTitle {
+  margin: 0 0 20px;
+  font-weight: 650;
+  font-size: 19px;
+  color: #163d34;
+}
+#settings .blockTitle {
+  margin: 0 0 10px;
+}
+#settings .blockTitle h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+#settings .blockTitle button {
+  font-size: 12px;
+}
+#settings .placeCard {
+  border: 1px solid #d5e6df;
+  border-radius: 12px;
+  background: #f3f8f5;
+  overflow: hidden;
+  padding: 14px;
+}
+#settings .placeHead {
+  display: flex;
+  gap: 9px;
+  font-size: 13px;
+  align-items: center;
+  color: #286255;
+  font-weight: 600;
+}
+.placeHead .ic {
+  height: 21px;
+  width: 21px;
+  stroke-width: 1.7;
+}
+#folderState {
+  margin-left: auto;
+  color: #3e7164;
+  font-size: 11px;
+  font-weight: 450;
+  background: #e2eee8;
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+#exportDirectory,
+#lastExportDirectory {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+}
+#exportDirectory {
+  margin: 10px 0 14px;
+  color: #203f36;
+  font-size: 14px;
+  line-height: 1.65;
+  font-family: 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+}
+.exportActions {
+  display: flex;
+  gap: 8px;
+}
+.exportActions button {
+  min-width: 0;
+  flex: auto;
+  min-height: 35px;
+  font-size: 13px;
+  padding: 6px 7px;
+}
+.exportActions button .ic {
+  width: 16px;
+  height: 16px;
+}
+#exportSavingHelp,
+#exportBackupHelp {
+  font-size: 12px;
+  line-height: 1.8;
+}
+#exportSavingHelp {
+  margin: 10px 0 12px;
+  color: #5b7069;
+}
+#exportAskRow {
+  padding-top: 12px;
+  border-top: 1px solid #e6ece8;
+  font-size: 14px;
+  font-weight: 500;
+}
+#folderStatus {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+#settingsLast h3 {
+  margin-bottom: 12px;
+}
+#lastExportBlock {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+#lastExportBlock > .ic {
+  color: var(--green);
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+#lastExportBlock > div {
+  min-width: 0;
+  flex: 1;
+}
+#lastExportName {
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+#lastExportDirectory {
+  line-height: 1.6;
+  margin: 5px 0;
+  color: #667d73;
+  font-size: 12px;
+}
+#showLastExport {
+  margin: 3px 0 0 -6px;
+}
+.exportTarget {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  width: 100%;
+  margin-top: 14px;
+  padding: 8px 11px;
+  border: 1px solid #dfe8e3;
+  background: #f8faf9;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #304e43;
+  line-height: 1.6;
+}
+.exportTarget .targetHeading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #677c74;
+  flex-shrink: 0;
+}
+.targetHeading .ic {
+  width: 16px;
+  height: 16px;
+  color: #347663;
+}
+.exportTarget .targetValue {
+  min-width: 0;
+  flex: 1;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  direction: rtl;
+  text-align: left;
+  unicode-bidi: plaintext;
+  user-select: text;
+}
+.exportTarget .link {
+  margin-left: auto;
+  min-height: 22px;
+  padding: 2px 4px;
+  font-size: 12px;
+}
+#exportReceipt {
+  position: fixed;
+  z-index: 65;
+  bottom: calc(var(--footH) + 16px);
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(550px, calc(100vw - 28px));
+  padding: 12px 12px 12px 16px;
+  border-radius: 12px;
+  box-shadow:
+    0 6px 22px #0f392b27,
+    0 1px 5px #0b32221f;
+  background: #153f37;
+  color: #fff;
+}
+#exportReceipt > .ic {
+  width: 21px;
+  height: 21px;
+  color: #99e7c6;
+  stroke-width: 1.8;
+}
+#exportReceipt > div {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+#exportReceipt b {
+  font-size: 13px;
+  font-weight: 600;
+}
+#receiptName {
+  color: #deece7;
+  max-width: 310px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+#receiptOpen {
+  color: #adf0d8;
+  border: 1px solid #548378;
+  border-radius: 7px;
+  background: #ffffff08;
+  padding: 6px 10px;
+  font-size: 13px;
+  min-height: 31px;
+}
+#receiptDismiss {
+  color: #deece7;
+  width: 24px;
+  height: 26px;
+  min-height: 26px;
+}
+#receiptOpen:enabled:hover,
+#receiptDismiss:enabled:hover {
+  background: #ffffff1c;
+}
+#exportReceipt button:focus-visible {
+  outline-color: #b6ebd7;
+}
+dialog #exportReceipt {
+  position: absolute;
+  right: 12px;
+  bottom: 65px;
+  max-width: calc(100% - 24px);
+}
+@media (max-width: 1060px) {
+  .exportActions button {
+    padding-inline: 5px;
+  }
+  .exportActions {
+    gap: 6px;
+  }
+  #settings .placeCard {
+    padding: 12px;
+  }
+}
+@media (min-width: 861px) and (max-height: 672px) {
+  #nav.rail {
+    gap: 3px;
+    padding-block: 7px;
+  }
+  #nav.rail button {
+    padding-block: 5px;
+    gap: 4px;
+    min-height: 52px;
+  }
+  #nav .railRule {
+    margin: 4px 0;
+  }
+}
+@media (max-width: 540px) {
+  #exportReceipt {
+    left: 12px;
+    right: 12px;
+    max-width: none;
+    gap: 8px;
+  }
+  #exportReceipt > div {
+    flex: 1;
+  }
+  .exportTarget {
+    margin-top: 8px;
+  }
+  #exportReceipt > .ic {
+    display: none;
+  }
+}
+@media print {
+  #exportReceipt {
+    display: none !important;
+  }
+}

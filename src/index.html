@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' blob:; worker-src blob:; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>笔迹排版台 · 独立版</title>
+<style>__STYLE__
+__PLOTCSS__</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="tip" viewBox="0 0 24 24"><path d="m3 21 3-12 8-4 5 5-4 8zM3 21l7-7m3-8 3-3 5 5-3 3"/><circle cx="11" cy="13" r="1.6"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M5 3h11l5 5v13H3V3zm2 0v6h9V3M7 21v-8h10v8"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2.1 0 3.5-1.6 4.7-3.5M14 8c1-1.3 2-2 4-2h3m-3-3 3 3-3 3"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 15v5h16v-5"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h11c5 0 7 3 7 8"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="fit" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.6 2.6 0 1 1 4.3 2c-1 .7-1.7 1.2-1.7 2.6m0 2.7v.1"/></symbol>
+<symbol id="pages" viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="16" rx="1.5"/><path d="M3 7v14h13M10 8h7m-7 4h7m-7 4h4"/></symbol>
+<symbol id="docpen" viewBox="0 0 24 24"><path d="M12 20H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h10M7 9h5M7 13h2m3.5 3.6 7.2-7.2a1.75 1.75 0 0 1 2.45 2.45l-7.2 7.2-3.15.7zM18.5 10.6l2.4 2.4"/></symbol>
+<symbol id="document" viewBox="0 0 24 24"><path d="M6 3h8l5 5v11.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5V4a1 1 0 0 1 1-1zM14 3v5h5M8.5 12h7m-7 4h5"/></symbol>
+<symbol id="paperIcon" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 8.5V6h2.5M16 8.5V6h-2.5M8 15.5V18h2.5M16 15.5V18h-2.5"/></symbol>
+<symbol id="glyphs" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><path d="M14 20.5c2.1-3 3.4-4.7 4.2-6.4.6-1.2 1.8-1 1.5.4l-1 4.8c-.3 1.3.4 1.8 2.7.1M13.9 17.3c2.5.4 5 .5 7.1-.3"/></symbol>
+<symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M7 8h10m-5-2v2m-4 4h8m-7 4h6M12 8v10"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 17.5v-12C3 4.7 3.7 4 4.5 4h5l2.7 3h6.3A1.5 1.5 0 0 1 20 8.5V11M3 17.5 5 11h17l-2 7a2 2 0 0 1-2 1.5H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.6 2.6L16 9.2"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" stroke-width="2.6"/></symbol>
+<symbol id="angle" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4.4 10a8.2 8.2 0 1 1 .7 6.1M4 4.5V10h5.5"/></symbol>
+<symbol id="bin" viewBox="0 0 24 24"><path d="M3.5 6.2h17M9 5.8V3h6v2.8m-9.3.4.8 13a1.5 1.5 0 0 0 1.5 1.4h8a1.5 1.5 0 0 0 1.5-1.4l.8-13M10 10v6.5M14 10v6.5"/></symbol>
+<symbol id="rules" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.5h18M8 4v16" stroke-dasharray="2 2"/></symbol>
+<symbol id="focusIcon" viewBox="0 0 24 24"><path d="M8.5 3.5h-5v5m12-5h5v5m0 7v5h-5m-12-5v5h5M9 9 4 4m11 5 5-5M9 15l-5 5m11-5 5 5"/></symbol>
+<symbol id="exitFocus" viewBox="0 0 24 24"><path d="M3 9h6V3m12 6h-6V3M9 21v-6H3m18 0h-6v6M9 9 4 4m11 5 5-5M9 15l-5 5m11-5 5 5"/></symbol>
+<symbol id="cursor" viewBox="0 0 24 24"><path d="M6 9V6m6 0V2m5.8 5.2L20 5m-9.4 4.3L20 14l-4 1.8L14.4 20zM3 12h3"/></symbol>
+<symbol id="equalizer" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+<symbol id="photoIcon" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2.5"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3.5 17 4-4 3 3 5-5 5.5 5.5"/></symbol>
+<symbol id="gridIcon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18m6-18v18"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="7"/><path d="M12 6v4"/></symbol>
+<symbol id="rename" viewBox="0 0 24 24"><path d="M4 16 16 4l4 4L8 20H4zM14 6l4 4M13 20h7"/></symbol>
+<symbol id="dots" viewBox="0 0 24 24"><path stroke-width="3.6" d="M5 12h.01M12 12h.01M19 12h.01"/></symbol>
+<symbol id="widthIcon" viewBox="0 0 24 24"><path d="M3 4v16M21 4v16M6 12h12m-9-3-3 3 3 3m6-6 3 3-3 3"/></symbol>
+<symbol id="dbl" viewBox="0 0 24 24"><path d="m12 5-7 7 7 7m6-14-7 7 7 7"/></symbol>
+<symbol id="collapseIcon" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M9 4v16m7.5-11-3 3 3 3"/></symbol>
+<symbol id="expandIcon" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M9 4v16m5-11 3 3-3 3"/></symbol>
+<symbol id="checkSave" viewBox="0 0 24 24"><path d="M5 3h11l5 5v5M3 5a2 2 0 0 1 2-2m-2 2v14a2 2 0 0 0 2 2h6M8 3v6h8V3m-3 15 2.5 2.5 6-6"/></symbol>
+<symbol id="shortcut" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M8 15h8"/></symbol>
+<symbol id="settingsIcon" viewBox="0 0 24 24"><path d="M9.7 3.4 10.4 2h3.2l.7 1.4.35 1.26 1.5.64 1.23-.38 1.48-.51 2.26 2.26-.52 1.48-.37 1.23.63 1.5 1.14.38 1.18.65v2.3l-1.38.7-1.1.4-.62 1.5.38 1.13.46 1.35-2.2 2.12-1.45-.5-1.18-.39-1.48.61-.34.98-.67 1.22h-3.2l-.67-1.22-.34-.98-1.48-.61-1.18.39-1.45.5-2.2-2.12.46-1.35.38-1.13-.62-1.5-1.1-.4-1.38-.7v-2.3l1.18-.65 1.14-.38.63-1.5-.37-1.23-.52-1.48 2.26-2.26 1.48.51 1.23.38 1.5-.64Z" transform="translate(.7 .2) scale(.94)"/><circle cx="12" cy="12" r="3.4"/></symbol>
+</defs></svg>
+<header id="header">
+ <div class="brand"><div class="logo" aria-hidden="true">__MARK__</div><strong>笔迹排版台</strong></div>
+ <div class="currentDoc"><span class="divider"></span><div class="docAnchor"><button id="docNameBtn" aria-haspopup="true" aria-expanded="false" title="切换文稿或打开文件"><svg class="ic" aria-hidden="true"><use href="#document"/></svg><span id="docName">空白文稿</span><svg class="ic" aria-hidden="true"><use href="#angle"/></svg></button>
+  <div id="docMenu" class="popMenu" hidden>
+   <button id="openImport"><svg class="ic" aria-hidden="true"><use href="#upload"/></svg>导入 Word 或 PDF</button><button id="openOfficial"><svg class="ic" aria-hidden="true"><use href="#pages"/></svg>按页排版</button><button id="menuTxt"><svg class="ic" aria-hidden="true"><use href="#document"/></svg>导入 TXT 正文</button><button id="menuOpen"><svg class="ic" aria-hidden="true"><use href="#folder"/></svg>打开文稿备份</button><hr>
+   <button id="menuIntro"><svg class="ic" aria-hidden="true"><use href="#book"/></svg>制作采字纸</button><button id="menuTrial"><svg class="ic" aria-hidden="true"><use href="#tip"/></svg>单行试笔</button><button id="newText"><svg class="ic" aria-hidden="true"><use href="#plus"/></svg>空白文稿</button>
+  </div></div>
+  <div id="saveState" class="local" role="status"><svg class="ic" aria-hidden="true"><use href="#done"/></svg>本机离线</div>
+ </div>
+ <div class="topActions">
+  <button id="quickBackup" class="light" title="保存文稿与笔迹备份  Ctrl+S"><svg class="ic" aria-hidden="true"><use href="#save"/></svg><span>保存备份</span></button>
+  <button id="a1Open" title="预览、导出书写文件或上传到 A1 存储卡"><svg class="ic" aria-hidden="true"><use href="#tip"/></svg>A1 写字</button>
+  <button class="strong" id="exportBtn" title="导出单线 SVG  Ctrl+E"><svg class="ic" aria-hidden="true"><use href="#download"/></svg>导出 SVG</button>
+ </div>
+</header>
+<main id="layout">
+ <nav class="rail" id="nav" aria-label="工作区">
+  <button data-panel="edit" class="on" aria-pressed="true" title="正文与书写风格"><svg class="ic" aria-hidden="true"><use href="#docpen"/></svg><span>排版</span></button>
+  <button data-panel="page" title="纸张、留白和笔墨"><svg class="ic" aria-hidden="true"><use href="#paperIcon"/></svg><span>纸张</span></button>
+  <div class="railRule"></div>
+  <button id="libBtn" title="浏览笔迹库"><svg class="ic" aria-hidden="true"><use href="#glyphs"/></svg><span>笔迹库</span></button>
+  <button data-panel="collect" title="补录笔迹和采字纸"><svg class="ic" aria-hidden="true"><use href="#scan"/></svg><span>采字</span></button>
+  <button data-panel="file" title="文稿备份与导入"><svg class="ic" aria-hidden="true"><use href="#folder"/></svg><span>文稿</span></button>
+  <div class="railEnd"></div>
+  <button id="settingsBtn" data-panel="settings" aria-pressed="false" title="设置导出文件夹"><svg class="ic" aria-hidden="true"><use href="#settingsIcon"/></svg><span>设置</span></button>
+  <button id="helpBtn" title="使用说明和快捷键  F1"><svg class="ic" aria-hidden="true"><use href="#help"/></svg><span>帮助</span></button>
+ </nav>
+ <aside id="inspector" aria-label="编辑与设置">
+ <div class="sidePanel" id="edit">
+  <section class="block" id="glyphPanel" hidden aria-labelledby="glyphTitle">
+   <div class="spread glyphHead"><h2 id="glyphTitle">选字微调</h2><button id="glyphDone" class="strong" title="保留调整并退出选字  Esc"><svg class="ic" aria-hidden="true"><use href="#tick"/></svg>完成</button></div>
+   <div class="glyphStatus">
+    <div class="spread"><strong id="glyphSelectionLabel" aria-live="polite">已选 0 字</strong><button id="glyphClear" class="quiet" title="清空选中，保留已经做过的调整">取消选择</button></div>
+    <div id="glyphChars" dir="auto"></div>
+    <div id="glyphChooseHint">点击单字或拖框选择，Ctrl 加选，Shift 连选。</div>
+   </div>
+   <div class="glyphQuick"><button id="glyphRow" class="quiet" title="选中当前字所在行的全部笔迹">选中本行</button><button id="glyphEdited" class="quiet" title="只选择本页已微调的字">已调整的字</button><button id="glyphAdd" aria-pressed="false" title="开启后逐个点击即可增减选中的字"><svg class="ic" aria-hidden="true"><use href="#plus"/></svg>多选</button></div>
+   <div class="glyphGroup">
+    <div class="spread"><h3>位置与大小</h3><span class="glyphQuiet">相对当前排版</span></div>
+    <div id="glyphFixed"></div>
+    <div id="glyphActual" role="status"></div>
+   </div>
+   <div class="glyphGroup glyphRandom">
+    <div class="spread"><h3>局部随机变化</h3><button id="glyphRoll" class="link" title="只更换这几个字的随机高低和大小"><svg class="ic" aria-hidden="true"><use href="#shuffle"/></svg>换一组</button></div>
+    <div id="glyphSpread"></div>
+    <p class="smallnote" id="glyphRandomHint">每个字分别在设定范围内变化，其他字保持原位。</p>
+   </div>
+   <div class="tuneActions">
+    <button id="glyphUndo" class="quiet" title="撤回上一次选字微调  Ctrl+Z"><svg class="ic" aria-hidden="true"><use href="#back"/></svg>撤回</button>
+    <button id="glyphRedo" class="quiet" title="重做上一次选字微调  Ctrl+Y"><svg class="ic" aria-hidden="true"><use href="#back"/></svg>重做</button>
+    <button id="glyphReset" class="link" title="清除选中字的全部局部调整"><svg class="ic" aria-hidden="true"><use href="#reset"/></svg>复原选中</button>
+   </div>
+   <div class="glyphFoot">按方向键微移 0.1 mm，按住 Shift 微移 0.5 mm。选框不会导出。</div>
+  </section>
+  <section class="block textblock">
+   <div class="spread blockTitle"><h2>排版方式</h2><button class="link" id="docImport" title="导入 Word 或 PDF，按原文档的分页和位置书写"><svg class="ic" aria-hidden="true"><use href="#upload"/></svg>导入文档</button></div>
+   <div class="modeTabs" aria-label="排版方式"><button id="docBtn" title="选择文档和原页码"><svg class="ic" aria-hidden="true"><use href="#pages"/></svg>按页排版</button><button id="flowBtn" title="输入正文并按字高与行距自动换行"><svg class="ic" aria-hidden="true"><use href="#docpen"/></svg>自由排版</button></div>
+   <div id="pageSource" hidden>
+    <button class="sourceCard" id="pagePick"><span class="pageGlyph"><svg class="ic" aria-hidden="true"><use href="#document"/></svg></span><span class="sourceMeta"><b id="sourceName"></b><small id="sourceRange"></small></span><span class="pageChange">选页 <svg class="ic" aria-hidden="true"><use href="#right"/></svg></span></button>
+    <div class="spread pageRow"><label for="pageJump">当前页</label><select id="pageJump" aria-label="在所选原页之间跳转"></select></div>
+    <div class="spread pageRow"><label for="pageFit">页内排版</label><select id="pageFit" aria-describedby="layoutNote"><option value="relax">舒展排版</option><option value="fit">适配书写区</option><option value="original">原稿尺寸 100%</option></select></div>
+    <p id="layoutNote" class="layoutNote"></p>
+    <div class="gapLine" id="gapLine" hidden><label for="gapGuide"><input type="checkbox" id="gapGuide">预览分界线</label><span id="gapMeasure" aria-live="polite"></span></div>
+    <p class="textOnlyNote" id="textOnlyNote" hidden><svg class="ic" aria-hidden="true"><use href="#gridIcon"/></svg>保留表格分栏，只写文字</p>
+    <div id="pageNotice" class="pageNote" hidden></div>
+    <div class="rowIssueActions" id="rowIssueActions" hidden><button id="findOverflow" class="link" hidden><svg class="ic" aria-hidden="true"><use href="#cursor"/></svg><span id="findOverflowLabel">选中越界行</span></button><button id="checkPaper" class="link" hidden><svg class="ic" aria-hidden="true"><use href="#paperIcon"/></svg>查看书写区设置</button></div>
+    <div id="rowHistory" hidden><button id="rowHistoryOpen" title="选择要恢复的行"><span id="rowHistoryCount">已删除</span><svg class="ic" aria-hidden="true"><use href="#angle"/></svg></button><button id="rowUndo" class="link" title="撤销本页上一次删行  Ctrl+Z"><svg class="ic" aria-hidden="true"><use href="#back"/></svg>撤销删除</button></div>
+    <div class="spread sourceLinks"><button id="compareSource" class="link"><svg class="ic" aria-hidden="true"><use href="#paperIcon"/></svg>查看原页</button><button id="pageUndo" class="quiet" title="恢复切换文稿前的内容"><svg class="ic" aria-hidden="true"><use href="#back"/></svg>恢复上稿</button></div>
+   </div>
+   <div id="freeSource">
+   <div class="editor">
+    <textarea id="text" spellcheck="false" aria-label="书写内容" placeholder="输入或粘贴正文，也可以拖入 TXT 文件"></textarea>
+    <div class="editBase"><small id="count"></small><button id="undoText" class="quiet" title="恢复上一段文字"><svg class="ic" aria-hidden="true"><use href="#back"/></svg>恢复</button><button class="quiet" id="emptyBtn" title="清空正文"><svg class="ic" aria-hidden="true"><use href="#bin"/></svg>清空</button></div>
+   </div>
+   </div>
+   <div class="spread statusLine"><span id="coverage"></span><button class="link" id="refill">补录笔迹</button></div>
+   <div id="gaps" hidden></div>
+   <div class="examples" id="examples"><span>常用</span><button id="mini" class="small">单行试笔</button><button id="intro" class="small">制作采字纸</button></div>
+  </section>
+  <section class="block controls">
+   <div class="spread blockTitle"><h2>书写风格</h2><button id="resetStyle" class="quiet" title="恢复书写风格默认值"><svg class="ic" aria-hidden="true"><use href="#reset"/></svg>重置</button></div>
+   <div class="styleCards" id="stylePick" aria-label="选择书写风格">
+    <button data-style="tidy" title="略微调整高低、字距和大小"><canvas aria-hidden="true"></canvas><span>工整</span><i><svg class="ic" aria-hidden="true"><use href="#tick"/></svg></i></button>
+    <button data-style="normal" class="on" title="自然的高低起伏，单字大小在 90% 到 110% 之间"><canvas aria-hidden="true"></canvas><span>自然</span><i><svg class="ic" aria-hidden="true"><use href="#tick"/></svg></i></button>
+    <button data-style="relaxed" title="加大字距、上下浮动和大小的变化"><canvas aria-hidden="true"></canvas><span>随手</span><i><svg class="ic" aria-hidden="true"><use href="#tick"/></svg></i></button>
+   </div>
+   <div id="styleRanges"></div><div id="pagedScale" hidden></div>
+   <div id="inkGapOptions" hidden>
+    <div class="gapChoices" role="group" aria-label="汉字间距设置">
+     <button id="gapPhoto" type="button" title="恢复自然风格的字距、高低和大小，保留字号和页边距">自然间距</button>
+     <button id="gapClose" type="button" title="尽量收紧相邻汉字的笔画间隙">贴近 0 mm</button>
+     <button id="gapSource" type="button" title="无需目标字距，保留原排版的基础间距">原排版字距</button>
+    </div>
+    <p id="inkGapHint" class="smallnote"></p>
+   </div>
+   <section id="variationBox" tabindex="-1" aria-labelledby="variationTitle">
+    <div class="varHead"><h3 id="variationTitle">随机变化范围</h3><span id="customStyle" hidden>已调整</span><label class="check checkSwitch" title="启用或暂停随机变化"><input type="checkbox" id="variationEnabled" aria-label="启用随机变化" checked></label></div>
+    <div id="variationFields"></div>
+    <div class="varControls"><button id="variationAgain" class="link" title="只重新分配高低、字距与大小，不换字样"><svg class="ic" aria-hidden="true"><use href="#shuffle"/></svg>换一组</button><button id="variationUndo" class="quiet" title="恢复上一次随机排列"><svg class="ic" aria-hidden="true"><use href="#back"/></svg>上一组</button><button class="quiet" id="variationDefault" title="恢复自然档的字距、高低、大小和行距变化"><svg class="ic" aria-hidden="true"><use href="#reset"/></svg>恢复默认</button></div>
+    <p class="smallnote" id="variationHint"></p>
+   </section>
+   <details id="moreStyles" class="disclosure"><summary><svg class="ic" aria-hidden="true"><use href="#equalizer"/></svg>原排版微调<svg class="ic" aria-hidden="true"><use href="#angle"/></svg></summary><div id="variationRanges"></div></details>
+  </section>
+  <section class="block handwriting">
+   <div class="spread blockTitle"><h2>笔迹选择</h2><button id="titleProof" class="link"><svg class="ic" aria-hidden="true"><use href="#photoIcon"/></svg>单行试笔</button></div>
+   <label class="check checkSwitch"><input type="checkbox" id="keepTitles" checked><span>保留标题原笔迹和间距</span></label>
+   <label class="check checkSwitch"><input type="checkbox" id="swap" checked><span>同一个字轮换不同写法</span></label>
+   <label class="check checkSwitch"><input type="checkbox" id="phrases" checked><span id="phraseSetting">保留原照中的连写和字距</span></label>
+   <p class="smallnote" id="lineNote" hidden></p><button class="link" id="unpinAll" hidden>恢复自动选择</button>
+  </section>
+  <div class="sideEnd"><span id="sampleInfo"></span></div>
+ </div>
+ <div class="sidePanel" id="page" hidden>
+  <section class="block">
+   <div class="spread blockTitle"><h2>纸张与布局</h2><button id="resetPage" class="quiet"><svg class="ic" aria-hidden="true"><use href="#reset"/></svg>重置</button></div>
+   <div class="diagram"><svg id="map" viewBox="0 0 126 161" aria-label="纸张和可写区域示意图"></svg><div><strong>A4 纵向</strong><span>210 × 297 mm</span><b id="areaTitle">纸面排版范围</b><strong id="area"></strong><p id="margs" class="smallnote"></p><p id="inkMargs" class="smallnote" hidden></p></div></div>
+   <div id="marginHeading" hidden><b>本页笔迹边距</b><button id="marginTen" class="link" title="本页四边的实际笔迹留白均设为 10 mm">四边 1 cm</button><button id="marginReset" class="quiet" title="恢复本页调整前的边距"><svg class="ic" aria-hidden="true"><use href="#back"/></svg>恢复</button></div>
+   <div class="marginPair"><label>左留白<span><input type="number" id="marginLeft" aria-label="左留白（毫米）" min="5" max="85" step="0.5">mm</span></label><label>右留白<span><input type="number" id="marginRight" aria-label="右留白（毫米）" min="5" max="85" step="0.5">mm</span></label></div>
+   <div class="marginPair" id="marginVertical" hidden><label>上留白<span><input type="number" id="marginTop" aria-label="上留白（毫米）" min="5" max="85" step="0.5">mm</span></label><label>下留白<span><input type="number" id="marginBottom" aria-label="下留白（毫米）" min="5" max="85" step="0.5">mm</span></label></div>
+   <p id="marginHelp" hidden></p>
+   <div class="shiftPanel">
+    <div id="shiftRange"></div>
+    <div class="shiftChoices" role="group" aria-label="常用左右平移量">
+     <button id="shiftLeft" title="给右侧装订留白，向左平移 8 毫米"><svg class="ic" aria-hidden="true"><use href="#left"/></svg>左移 8</button>
+     <button id="shiftCenter" title="左右平移归零">居中</button>
+     <button id="shiftRight" title="给左侧装订留白，向右平移 8 毫米">右移 8<svg class="ic" aria-hidden="true"><use href="#right"/></svg></button>
+    </div>
+    <div class="shiftCaption" id="shiftCaption"></div>
+   </div>
+   <details id="baseArea" open><summary>基础书写区<span id="baseMeasure"></span><svg class="ic" aria-hidden="true"><use href="#angle"/></svg></summary>
+   <div class="paperPresets"><button id="equalPaper" title="A4 纸四边各留 10 mm">基础留白 1 cm</button><button id="oldPaper" title="恢复原先的 178 × 236 mm 排版范围">旧版范围</button></div>
+   <div id="pageRanges"></div>
+   <p class="smallnote" id="baseNote">基础留白控制书写区宽度，高度从纸张中心向上下展开。参考线只在预览中显示。</p>
+   </details>
+   <section class="shiftTest">
+    <div class="spread"><b>笔迹范围估算</b><button class="link" id="shiftProof" title="用废纸核对装订边距、缩放和笔尖可达范围"><svg class="ic" aria-hidden="true"><use href="#paperIcon"/></svg>边界试写</button></div>
+    <div id="inkClearance"></div>
+    <p id="penReachNote">纸面预览只检查排版。请在废纸上确认笔尖能写到两侧。</p>
+   </section>
+   <div id="freePaper"><div class="spread line"><label for="indent">首行缩进</label><select id="indent"><option value="0">不缩进</option><option value="1">1 个字</option><option value="2" selected>2 个字</option></select></div>
+   <label class="check checkSwitch"><input type="checkbox" id="head" checked><span>自动识别标题和章节</span></label></div><p class="smallnote" id="fixedLayoutTip" hidden>按页保留原来的换行和分栏。拖动边距线只调整当前页。</p>
+   <label class="check checkSwitch"><input type="checkbox" id="guides"><span id="guideLabel">显示书写边界和基线</span></label>
+  </section>
+  <section class="block"><div class="blockTitle"><h2>墨迹预览</h2></div><div id="penRange"></div><div class="spread line"><span>笔墨颜色</span><div id="colors"><button data-color="#18232c" title="墨黑"></button><button data-color="#1c3975" title="蓝黑"></button><button data-color="#204db4" title="蓝色"></button><button data-color="#b3302b" title="红色"></button></div></div><p class="smallnote">SVG 导出单线轨迹。纸上的粗细和颜色由实际使用的笔决定。</p></section>
+ </div>
+ <div class="sidePanel" id="collect" hidden>
+  <section class="block">
+   <div class="spread blockTitle"><h2>我的笔迹</h2><button class="link" id="manage">查看字库 <svg class="ic" aria-hidden="true"><use href="#right"/></svg></button></div>
+   <div class="libFacts"><div><strong id="glyphTotal"></strong><small>已收录字符</small></div><div><strong id="styleTotal"></strong><small>全部写法</small></div><div><strong id="addedTotal"></strong><small>我的补录</small></div></div><p class="smallnote" id="librarySummary"></p>
+  </section>
+  <section class="block">
+   <div class="blockTitle"><h2>补录单字</h2></div>
+   <button class="actionRow" id="writeHere"><svg class="ic" aria-hidden="true"><use href="#tip"/></svg><span><b>在画板上写</b><small>可用鼠标、触控笔或手指</small></span><svg class="ic" aria-hidden="true"><use href="#right"/></svg></button>
+   <button class="actionRow" id="pickPhoto"><svg class="ic" aria-hidden="true"><use href="#photoIcon"/></svg><span><b>从手写照片中框选</b><small>同一张照片可以连续取字</small></span><svg class="ic" aria-hidden="true"><use href="#right"/></svg></button>
+   <div id="collectGaps" class="chips" hidden></div>
+  </section>
+  <section class="block">
+   <div class="spread blockTitle"><h2>字库文件</h2><button id="saveLibraryBtn" class="link" disabled>导出字库</button></div>
+   <button class="actionRow" id="readLibraryBtn"><svg class="ic" aria-hidden="true"><use href="#folder"/></svg><span><b>只导入笔迹</b><small>从排版台备份或单线字库 JSON 合并</small></span><svg class="ic" aria-hidden="true"><use href="#right"/></svg></button>
+   <input type="file" id="readLibrary" accept=".json,application/json" hidden>
+   <p class="smallnote">合并时自动跳过重复笔迹，保留当前文稿和排版。字库文件只含启用的笔迹。</p>
+  </section>
+<section class="block"><div class="blockTitle"><h2>批量采字</h2></div>
+    <button class="actionRow" id="sheets"><svg class="ic" aria-hidden="true"><use href="#gridIcon"/></svg><span><b>制作 A4 采字纸</b><small>可按文稿缺字或自选文字生成</small></span><svg class="ic" aria-hidden="true"><use href="#right"/></svg></button>
+    <button class="actionRow" id="sheetImport"><svg class="ic" aria-hidden="true"><use href="#scan"/></svg><span><b>导入采字纸照片</b><small>校准纸面后，逐格核对笔迹</small></span><svg class="ic" aria-hidden="true"><use href="#right"/></svg></button>
+    <p class="smallnote">照片仅在本机处理。文稿备份保留提取后的笔迹，不包含新导入的照片。</p>
+  </section>
+ </div>
+ <div class="sidePanel" id="file" hidden>
+  <section class="block"><div class="blockTitle"><h2>文稿管理</h2></div>
+   <button class="actionRow" id="fileImport"><svg class="ic" aria-hidden="true"><use href="#upload"/></svg><span><b>导入 Word 或 PDF</b><small id="importHint">按文档原页选择，保留文字的行列位置</small></span><svg class="ic" aria-hidden="true"><use href="#right"/></svg></button><input id="readPages" hidden type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+   <button class="actionRow" id="importTxt"><svg class="ic" aria-hidden="true"><use href="#document"/></svg><span><b>导入 TXT 正文</b><small>也可把文本文件拖进窗口</small></span><svg class="ic" aria-hidden="true"><use href="#right"/></svg></button><input id="readTxt" hidden type="file" accept=".txt,text/plain">
+   <button class="actionRow" id="fileOfficial"><svg class="ic" aria-hidden="true"><use href="#glyphs"/></svg><span><b>只导入笔迹</b><small>合并自己的字库，保留当前正文和排版</small></span><svg class="ic" aria-hidden="true"><use href="#right"/></svg></button>
+   <button class="actionRow" id="loadProject"><svg class="ic" aria-hidden="true"><use href="#folder"/></svg><span><b>打开文稿备份</b><small>恢复正文、笔迹和版面设置</small></span><svg class="ic" aria-hidden="true"><use href="#right"/></svg></button>
+   <input hidden type="file" id="readProject" accept=".json,application/json"><input hidden type="file" id="readAny" accept=".docx,.pdf,.json,.txt,text/plain,application/json,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+  </section>
+  <section class="block">
+   <div class="blockTitle"><h2>文稿与笔迹备份</h2></div>
+   <p class="desc">当前文稿在此设备上自动保存。换电脑、切换浏览器版和桌面版，或开始新文稿前，可将正文和自建笔迹一起备份。</p>
+   <button class="wideBtn strong" id="saveProject"><svg class="ic" aria-hidden="true"><use href="#save"/></svg>保存文稿与笔迹</button>
+   <button class="wideBtn" id="recoverUnreadable" hidden><svg class="ic" aria-hidden="true"><use href="#download"/></svg>导出未载入的本机记录</button>
+  </section>
+  <section class="block"><div class="blockTitle"><h2>复现这次书写</h2></div><div class="spread line"><label for="seed">随机编号</label><input type="number" id="seed" min="1" max="2147483647" step="1"></div><p class="smallnote">文字、字库、编号和排版参数一致时，导出的笔迹也会保持一致。</p></section>
+ </div>
+ <div class="sidePanel" id="settings" data-ready="no" data-busy="no" hidden>
+  <section class="block">
+   <h2 class="settingsTitle">设置</h2>
+   <div class="spread blockTitle"><h3>导出文件位置</h3><button id="defaultExportDir" class="quiet" disabled title="恢复默认导出文件夹"><svg class="ic" aria-hidden="true"><use href="#reset"/></svg>恢复默认</button></div>
+   <div class="placeCard">
+    <div class="placeHead"><svg class="ic" aria-hidden="true"><use href="#folder"/></svg>导出文件夹<span id="folderState"></span></div>
+    <div id="exportDirectory" aria-live="polite" dir="ltr">正在读取…</div>
+    <div class="exportActions"><button id="chooseExportDir" class="strong" disabled>更改位置</button><button id="revealExportDir" disabled><svg class="ic" aria-hidden="true"><use href="#folder"/></svg>打开文件夹</button></div>
+   </div>
+   <p id="exportSavingHelp" class="smallnote"></p>
+   <label id="exportAskRow" class="check checkSwitch"><input id="askExportFolder" type="checkbox" disabled><span>每次导出时询问保存位置</span></label>
+   <p class="smallnote" id="exportBackupHelp"></p>
+   <p id="folderStatus" role="status" hidden></p>
+  </section>
+  <section id="settingsLast" class="block">
+   <h3>最近导出</h3>
+   <div id="lastExportBlock"><svg class="ic" aria-hidden="true"><use href="#document"/></svg><div>
+    <div id="lastExportName">暂无导出记录</div>
+    <p id="lastExportDirectory" dir="ltr" hidden></p>
+    <button id="showLastExport" class="link" hidden><svg class="ic" aria-hidden="true"><use href="#folder"/></svg>在文件夹中查看</button>
+   </div></div>
+  </section>
+ </div>
+ </aside>
+ <div id="studio">
+  <div class="toolbar" aria-label="预览操作">
+   <div class="group tLeft">
+    <button class="icon" id="collapse" title="收起设置栏" aria-label="收起设置栏"><svg class="ic" aria-hidden="true"><use href="#collapseIcon"/></svg></button><span class="divider"></span>
+    <button id="rewrite" class="accent" title="保留锁定的字，切换其他字的写法"><svg class="ic" aria-hidden="true"><use href="#shuffle"/></svg><span>换一种写法</span></button><button class="icon" id="backSeed" title="回到上次写法"><svg class="ic" aria-hidden="true"><use href="#back"/></svg></button>
+    <button id="variationJump" class="quiet" title="调整单字高低、字距、大小和行距变化" aria-label="调整随机变化范围" aria-controls="variationBox"><svg class="ic" aria-hidden="true"><use href="#equalizer"/></svg><span>变化范围</span></button>
+    <button id="glyphMode" aria-pressed="false" aria-label="选字微调" aria-controls="glyphPanel" title="选字微调 · 点选或拖框，单独调整大小与位置"><svg class="ic" aria-hidden="true"><use href="#scan"/></svg><span>选字</span></button>
+    <button id="rowMode" aria-pressed="false" title="选行 · 点选后可删除，按 Ctrl 可多选" aria-label="选行" hidden><svg class="ic" aria-hidden="true"><use href="#cursor"/></svg><span>选行</span></button>
+   </div>
+   <div class="group" id="pager"><button id="prev" class="icon" title="上一页"><svg class="ic" aria-hidden="true"><use href="#left"/></svg></button><span id="pageNo" aria-live="polite"></span><button id="next" class="icon" title="下一页"><svg class="ic" aria-hidden="true"><use href="#right"/></svg></button></div>
+   <div class="group tRight"><button id="marginTool" aria-pressed="true" aria-label="拖动笔迹边距" title="显示或隐藏笔迹边距线" hidden><svg class="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><rect x="3" y="2.5" width="18" height="19" rx="2"/><path d="M7 6.5h10v11H7z" stroke-dasharray="2 2"/></svg><span>边距</span></button><button id="guideTool" class="icon" title="显示参考线" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#rules"/></svg><span>参考线</span></button><span class="divider"></span><button class="icon" id="zoomOut" title="缩小"><svg class="ic" aria-hidden="true"><use href="#minus"/></svg></button><div class="zoomAnchor"><button class="quiet" id="zoomPct" title="选择缩放比例" aria-expanded="false">100%</button><div id="zoomMenu" class="popMenu" hidden><button data-zoom="auto">舒适阅读</button><button data-zoom="width">适合宽度</button><button data-zoom="fit">显示整页</button><hr><button data-zoom="0.5">50%</button><button data-zoom="0.75">75%</button><button data-zoom="1">100%</button><button data-zoom="1.5">150%</button><button data-zoom="2">200%</button></div></div><button class="icon" id="zoomIn" title="放大"><svg class="ic" aria-hidden="true"><use href="#plus"/></svg></button><button id="zoomFit" class="icon" title="显示整张 A4  Ctrl+0"><svg class="ic" aria-hidden="true"><use href="#fit"/></svg></button><button class="icon" id="focusMode" title="专注预览"><svg class="ic" aria-hidden="true"><use href="#focusIcon"/></svg></button></div>
+  </div>
+  <div id="scroll" tabindex="0" aria-label="书写预览">
+   <div id="sheetHolder">
+    <div id="paperFrame">
+     <canvas id="ruleX" aria-hidden="true"></canvas><canvas id="ruleY" aria-hidden="true"></canvas>
+     <div id="paper"><canvas id="paperInk" aria-label="A4 单线笔迹预览"></canvas><div id="hoverBox" hidden></div><div id="rowHover" class="rowMark" aria-hidden="true" hidden></div><div id="rowMarks" aria-hidden="true"></div><div id="glyphMarks" aria-hidden="true" hidden></div><div id="glyphMarquee" aria-hidden="true" hidden></div><div id="marginGuides" role="group" aria-label="拖动可调整本页笔迹边距" hidden><div class="marginEdge vertical" id="edge-left" data-edge="left" tabindex="0" role="slider" aria-label="左边距（毫米）" aria-orientation="horizontal"></div><div class="marginEdge vertical" id="edge-right" data-edge="right" tabindex="0" role="slider" aria-label="右边距（毫米）" aria-orientation="horizontal"></div><div class="marginEdge horizontal" id="edge-top" data-edge="top" tabindex="0" role="slider" aria-label="上边距（毫米）" aria-orientation="vertical"></div><div class="marginEdge horizontal" id="edge-bottom" data-edge="bottom" tabindex="0" role="slider" aria-label="下边距（毫米）" aria-orientation="vertical"></div><output id="marginBubble" hidden></output></div><div id="blank" hidden>
+  <div class="welcomeMark"><svg class="ic" aria-hidden="true"><use href="#docpen"/></svg></div>
+  <b id="blankTitle">从自己的笔迹开始</b>
+  <span id="blankText">先采集几个字，或导入文档，按缺字制作采字纸。</span>
+  <div class="blankButtons"><button class="strong" id="blankCollect">采集笔迹</button><button id="blankOfficial">导入文档</button></div>
+  <button id="blankLibrary" class="link">已有字库？导入笔迹</button>
+</div></div>
+    </div>
+   </div>
+  </div>
+  <div id="rowSelection" role="group" aria-label="编辑选中的行" hidden>
+   <span id="rowLabel" aria-live="polite"></span><button id="rowGlyph" class="quiet" title="查看点击位置的单字写法"><span id="rowGlyphLabel">查看单字</span></button>
+   <button id="rowDelete" aria-keyshortcuts="Delete Backspace" title="从本页手写稿删除选中的行  Delete"><svg class="ic" aria-hidden="true"><use href="#bin"/></svg><span id="rowDeleteLabel">删除本行</span></button><button id="rowCancel" class="icon" title="取消选中  Esc" aria-label="取消选中"><svg class="ic" aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <div id="rowFeedback" hidden><span id="rowMessage" role="status"></span><button id="rowQuickUndo"><svg class="ic" aria-hidden="true"><use href="#back"/></svg>撤销</button></div>
+  <footer><div class="footMeta"><span class="paperLabel"><svg class="ic" aria-hidden="true"><use href="#paperIcon"/></svg>A4</span><span class="divider"></span><span id="foot"></span></div><span class="footTip"><svg class="ic" aria-hidden="true"><use href="#mouse"/></svg><span id="paperHint">点击纸上的字可更换写法</span></span></footer>
+ </div>
+</main>
+<div id="exportReceipt" role="status" aria-live="polite" hidden><svg class="ic" aria-hidden="true"><use href="#done"/></svg><div><b>已保存</b><span id="receiptName"></span></div><button id="receiptOpen" class="link" title="在文件夹中选中这个文件"><svg class="ic" aria-hidden="true"><use href="#folder"/></svg>查看文件</button><button class="icon" id="receiptDismiss" title="关闭保存提示" aria-label="关闭保存提示"><svg class="ic" aria-hidden="true"><use href="#close"/></svg></button></div>
+<div id="fileDrop" hidden><svg class="ic" aria-hidden="true"><use href="#upload"/></svg><b>放下文件以打开</b><span>支持 DOCX、PDF、TXT 和 JSON 文稿备份</span></div>
+<dialog id="dialog" aria-labelledby="dlgTitle" aria-describedby="dlgDesc"><div class="dlgHead"><div><h1 id="dlgTitle"></h1><p id="dlgDesc"></p></div><button class="icon" id="closeDialog" title="关闭"><svg><use href="#close"/></svg></button></div><div id="dlgBody"></div><div class="dlgFoot" id="dlgFoot"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="printArea"></div>
+<script>__ZIP__</script>
+<script>__TRACE__</script>
+<script>__MODEL__</script>
+<script>const InkHeadlines={};
+__PAPER__
+__PAGEINK__</script>
+<script>__CAPTURE__</script>
+<script>
+'use strict';
+const baseBook={};
+const manuscript=[];
+const bundledSheets=[];
+const photoReferences={};
+const glyphPhotos={};
+__PDFREADER__
+const officialGeometry={"pages":[]};
+const officialPdfData="";
+__APP__
+__PAGES__
+__PROOFUI__
+__ADD__
+__TRIM__
+__GRID__
+__STUDIO__
+;
+__ENGINE__
+;
+__PLOT__
+initDesk();
+initStudio();
+</script>
+</body></html>

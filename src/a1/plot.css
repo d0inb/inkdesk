@@ -1,0 +1,466 @@
+/* A1 writing window: no changes to the paper or the SVG export dialog. */
+#header #a1Open {
+  color: var(--green);
+  font-weight: 600;
+  background: #edf7f3;
+  border-color: #cce4db;
+  min-height: 38px;
+  padding: 7px 15px;
+}
+#header #a1Open:hover {
+  background: #ddf1e9;
+  border-color: #8bbdad;
+}
+#dialog[data-view='a1'] {
+  width: min(948px, 95vw);
+  max-height: 94dvh;
+}
+#dialog[data-view='a1'] .dlgHead {
+  align-items: center;
+  padding: 17px 23px;
+}
+#dialog[data-view='a1'] .dlgHead > div {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+#dialog[data-view='a1'] .dlgHead p {
+  margin: 0;
+}
+#dialog[data-view='a1'] #dlgBody {
+  padding: 0;
+  min-height: 0;
+  overflow: auto;
+}
+#dialog[data-view='a1'] .dlgFoot {
+  flex: none;
+  background: #fff;
+  padding: 13px 22px;
+  gap: 10px;
+}
+#dialog[data-view='a1'] .dlgFoot .a1Caption {
+  max-width: 45%;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-right: auto;
+}
+.a1Grid {
+  display: grid;
+  grid-template-columns: minmax(266px, 1fr) minmax(383px, 1.08fr);
+  min-height: 0;
+}
+.a1Stage {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 18px 24px;
+  align-items: center;
+  background: #eef2ef;
+  border-right: 1px solid #dfe7e3;
+  justify-content: center;
+}
+.a1Stage .a1Page {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  width: 100%;
+}
+.a1Page select {
+  background-color: white;
+  min-width: 92px;
+  max-width: 72%;
+  border-radius: 7px;
+  font-size: 13px;
+  height: 32px;
+  text-align: center;
+}
+.a1Page button {
+  height: 32px;
+  min-height: 32px;
+  width: 32px;
+  background: #ffffffc9;
+  padding: 0;
+}
+#a1Paper {
+  display: block;
+  height: min(52vh, 475px);
+  max-width: 100%;
+  width: auto;
+  box-shadow:
+    0 2px 6px #30483d14,
+    0 6px 22px #1e352913;
+  outline: 1px solid #2e453417;
+  background: white;
+}
+.a1Stage small {
+  font-size: 12px;
+  color: #53685f;
+  text-align: center;
+  line-height: 1.6;
+}
+.a1Stage small:before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: 15px;
+  margin-right: 7px;
+  border-top: 1.5px dashed #147b68;
+}
+.a1Controls {
+  padding: 19px 23px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.a1Controls section {
+  display: block;
+  padding: 15px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.a1Controls section:first-child {
+  padding-top: 0;
+}
+.a1Controls section:last-child {
+  border: none;
+  padding-bottom: 0;
+}
+.a1Controls h3 {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.6;
+  margin: 0;
+}
+.a1Controls .a1Line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.a1Controls .a1Line span,
+.a1Controls small {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.a1Choices {
+  display: grid;
+  gap: 7px;
+}
+.a1Choice {
+  display: grid;
+  grid-template-columns: 18px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  cursor: pointer;
+  border-radius: 9px;
+  background: white;
+  border: 1px solid #dce3df;
+  padding: 9px 12px;
+}
+.a1Choice:has(:checked) {
+  border-color: #9ccdbb;
+  background: #f1faf6;
+}
+.a1Choice b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.a1Choice span {
+  display: block;
+  line-height: 1.45;
+  font-size: 12px;
+}
+.a1Choice .a1Offset {
+  font-size: 12px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.a1Choice input,
+.a1Permit input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+  margin: 0;
+}
+.a1Choice small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: #60766f;
+}
+.a1Choice .a1Offset strong {
+  display: block;
+  font-size: 14px;
+  color: var(--deep);
+  font-weight: 650;
+}
+.a1Fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.a1Fields label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.a1Controls input[type='number'],
+.a1Controls input[type='text'] {
+  box-sizing: border-box;
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  background: white;
+  line-height: 1.4;
+  height: 34px;
+  min-width: 0;
+  width: 100%;
+  padding: 6px 9px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.a1Fields input {
+  flex: 1;
+}
+.a1Controls .a1Help {
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+.a1Connect {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.a1Connect button {
+  min-height: 34px;
+  padding: 5px 12px;
+  font-size: 13px;
+}
+.a1Connect input {
+  flex: 1;
+}
+.a1Controls .a1Tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.a1Controls .a1Tag:before {
+  content: '';
+  display: inline-block;
+  background: #adb7b2;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+}
+.a1Controls .a1Tag[data-ok='yes'] {
+  color: var(--green);
+}
+.a1Controls .a1Tag[data-ok='yes']:before {
+  background: #19886e;
+}
+.a1Note {
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  margin-top: 8px;
+}
+.a1Note:empty {
+  display: none;
+}
+.a1Note[data-type='error'],
+.a1Permit {
+  color: #995124;
+}
+.a1Note[data-type='ok'] {
+  color: #0b705e;
+}
+.a1Permit {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 9px;
+}
+.a1Prompt {
+  background: #edf6f2;
+  border-radius: 8px;
+  color: #204e41;
+  font-size: 13px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#a1Send {
+  min-width: 110px;
+}
+@media (max-height: 740px) {
+  .a1Controls {
+    padding: 13px 19px;
+  }
+  .a1Controls section {
+    padding: 11px 0;
+  }
+  .a1Stage {
+    gap: 10px;
+    padding: 13px 17px;
+  }
+  .a1Choice {
+    padding: 6px 10px;
+  }
+  #dialog[data-view='a1'] .dlgHead {
+    padding: 12px 20px;
+  }
+  #dialog[data-view='a1'] .dlgFoot {
+    padding: 10px 18px;
+  }
+  .a1Controls .a1Line {
+    margin-bottom: 6px;
+  }
+}
+@media (max-width: 1010px) {
+  #header #a1Open {
+    padding: 6px 10px;
+    min-height: 34px;
+  }
+  #header #quickBackup span {
+    display: none;
+  }
+  #header .currentDoc {
+    gap: 8px;
+  }
+  #header .topActions {
+    gap: 6px;
+  }
+}
+@media (max-width: 795px) {
+  #header #saveState {
+    display: none;
+  }
+  #dialog[data-view='a1'] .dlgHead p {
+    display: none;
+  }
+  .a1Controls {
+    padding: 13px 16px;
+  }
+  .a1Stage {
+    padding: 16px;
+  }
+  .a1Grid {
+    grid-template-columns: minmax(215px, 1fr) minmax(342px, 1.32fr);
+  }
+  #a1Paper {
+    height: auto;
+    width: min(100%, 31vh);
+  }
+  #dialog[data-view='a1'] .dlgFoot .a1Caption {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .a1Grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .a1Stage {
+    border-right: 0;
+  }
+  .a1Stage .a1Page {
+    max-width: 290px;
+  }
+  #dialog[data-view='a1'] .dlgFoot {
+    gap: 6px;
+    padding: 9px 12px;
+  }
+  #a1Send {
+    min-width: auto;
+  }
+  #header #a1Open .ic {
+    display: none;
+  }
+}
+.a1Sources {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.a1Sources button {
+  font-size: 12px;
+  min-height: 28px;
+  padding: 4px 11px;
+  background: #ffffffc4;
+  color: var(--green);
+  border-color: #cddbd5;
+}
+#dialog[data-view='a1'] #a1Paper {
+  height: min(50vh, 455px);
+  max-width: 100%;
+  aspect-ratio: 210/297;
+  object-fit: contain;
+}
+@media (max-width: 795px) {
+  #dialog[data-view='a1'] #a1Paper {
+    height: auto;
+    width: min(100%, 33vh);
+  }
+}
+@media (max-height: 690px) {
+  #dialog[data-view='a1'] #a1Paper {
+    height: 44vh;
+    width: auto;
+  }
+  .a1Stage {
+    gap: 8px;
+  }
+}
+
+.a1Connect [hidden] {
+  display: none !important;
+}
+.a1Connect button {
+  white-space: nowrap;
+  flex: none;
+}
+.a1Connect[data-ready='no'] #a1Pair {
+  width: 100%;
+  color: var(--green);
+  background: #edf7f3;
+  border-color: #c6e2d8;
+  font-weight: 600;
+}
+.a1Connect[data-ready='no'] #a1Pair:hover:not(:disabled) {
+  background: #def1e9;
+  border-color: #8cbfab;
+}
+.a1Connect[data-ready='yes'] #a1Pair {
+  color: var(--green);
+  padding: 5px 10px;
+}
+@media (max-width: 795px) {
+  .a1Connect {
+    gap: 6px;
+  }
+  .a1Connect button,
+  .a1Connect[data-ready='yes'] #a1Pair {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  .a1Connect input[type='text'] {
+    font-size: 12px;
+    padding: 5px 6px;
+  }
+}

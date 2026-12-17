@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+  <linearGradient id="jade" x1="0.05" x2=".9" y1="0" y2="1"><stop stop-color="#179682"/><stop offset=".58" stop-color="#087263"/><stop offset="1" stop-color="#045348"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#F7D18C"/><stop offset="1" stop-color="#FCE6AC"/></linearGradient>
+</defs>
+<rect x="2" y="2" width="124" height="124" rx="31" fill="url(#jade)"/>
+<rect x="3.3" y="3.3" width="121.4" height="121.4" rx="30" fill="none" stroke="white" stroke-opacity=".12" stroke-width="1.5"/>
+<path d="M26 93C35 78 54 82 52 91C50 98 37 102 38 96C40 89 59 89 68 92Q83 97 101 89" fill="none" stroke="url(#gold)" stroke-width="5.6" stroke-linecap="round"/>
+<g transform="translate(1,-3)">
+<path d="M33.5 79.5 44 44.5Q45 41.5 48 40.5L71.5 33 94 55.5 86.5 79Q85.5 82 82.5 82L52 85Q48.5 81.5 41.1 81L59.1 63A7 7 0 1 0 55.6 59.5L35 80Z" fill="#FFFEF6"/>
+<path d="M76 28.5 80.7 23.8A6 6 0 0 1 89 23.8L103.2 38A6 6 0 0 1 103.2 46.3L98.5 51Z" fill="#FFFEF6"/>
+</g>
+</svg>

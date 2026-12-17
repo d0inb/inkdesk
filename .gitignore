@@ -1,0 +1,36 @@
+# Generated application, SDK, npm dependencies and local profiles
+/build/
+/dist/
+/node_modules/
+/qa/
+**/WebView2/
+*.exe
+*.dll
+*.nupkg
+*.pdb
+*.zip
+*.gcode
+*.log
+*.tmp
+*.user
+*.suo
+/.vs/
+/.idea/
+/.vscode/
+.env
+.env.*
+
+# Local manuscripts, camera files and exports
+*.pdf
+*.docx
+*.jpeg
+*.jpg
+*.webp
+*.png
+!docs/preview.png
+*.json
+!package.json
+!package-lock.json
+!src/bundle.json
+*.svg
+!src/assets/inkdesk.svg

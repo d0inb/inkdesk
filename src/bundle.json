@@ -1,0 +1,82 @@
+{
+  "STYLE": [
+    "styles/desk.css",
+    "styles/dialogs.css",
+    "styles/finish.css",
+    "styles/desktop-tune.css",
+    "styles/pages.css",
+    "styles/row-edit.css",
+    "styles/shift.css",
+    "styles/margin-ui.css",
+    "styles/settings.css",
+    "styles/variation.css",
+    "styles/glyph-ui.css",
+    "styles/blank.css"
+  ],
+  "PLOTCSS": [
+    "a1/plot.css"
+  ],
+  "MARK": [
+    "assets/inkdesk.svg"
+  ],
+  "ZIP": [
+    "lib/archive.js"
+  ],
+  "TRACE": [
+    "lib/trace.js"
+  ],
+  "MODEL": [
+    "layout/model.js"
+  ],
+  "APP": [
+    "editor/app.js"
+  ],
+  "PROOFUI": [
+    "editor/library.js"
+  ],
+  "ADD": [
+    "editor/capture-ui.js"
+  ],
+  "TRIM": [
+    "editor/trim.js"
+  ],
+  "GRID": [
+    "editor/worksheets.js"
+  ],
+  "STUDIO": [
+    "editor/studio.js"
+  ],
+  "PAPER": [
+    "layout/line-rhythm.js",
+    "layout/variation.js",
+    "layout/paper.js",
+    "layout/glyph-fit.js"
+  ],
+  "PAGEINK": [
+    "layout/relax.js",
+    "layout/page-ink.js"
+  ],
+  "CAPTURE": [
+    "lib/refine.js",
+    "lib/capture.js"
+  ],
+  "PAGES": [
+    "editor/pages.js",
+    "editor/row-edit.js",
+    "editor/bands.js",
+    "editor/shift.js",
+    "editor/ink-frame.js",
+    "editor/margin-pages.js",
+    "editor/margin-ui.js",
+    "editor/settings.js",
+    "editor/variation-ui.js",
+    "editor/glyph-records.js",
+    "editor/glyph-ui.js"
+  ],
+  "ENGINE": [
+    "a1/engine.js"
+  ],
+  "PLOT": [
+    "a1/plot.js"
+  ]
+}

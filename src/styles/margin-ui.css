@@ -1,0 +1,348 @@
+/* All handles and measurements stay in the screen layer. */
+#marginTool {
+  min-height: 32px;
+  padding: 4px 9px;
+  gap: 5px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #426157;
+  background: transparent;
+}
+#marginTool:hover {
+  background: #edf5f1;
+  color: #116953;
+}
+#marginTool[aria-pressed='true'] {
+  border-color: #b5dbcd;
+  color: #096752;
+  background: #e5f4ee;
+  font-weight: 600;
+}
+#marginTool .ic {
+  height: 17px;
+  width: 17px;
+  flex-shrink: 0;
+}
+#marginGuides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+  --edge: #248770;
+}
+.marginEdge {
+  position: absolute;
+  touch-action: none;
+  pointer-events: auto;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+  color: var(--edge);
+  --stroke: 1px;
+  --opacity: 0.72;
+}
+.marginEdge::before,
+.marginEdge::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.marginEdge::before {
+  opacity: var(--opacity);
+}
+.marginEdge::after {
+  background: #fff;
+  border-radius: 8px;
+  border: 1.5px solid currentColor;
+  box-shadow: 0 1px 3px #143d3620;
+}
+.marginEdge.vertical {
+  width: 14px;
+  top: 0;
+  bottom: 0;
+  cursor: ew-resize;
+}
+.marginEdge.horizontal {
+  height: 14px;
+  left: 0;
+  right: 0;
+  cursor: ns-resize;
+}
+#edge-left {
+  transform: translateX(-50%);
+}
+#edge-right {
+  transform: translateX(50%);
+}
+#edge-top {
+  transform: translateY(-50%);
+}
+#edge-bottom {
+  transform: translateY(50%);
+}
+.marginEdge.vertical:before {
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+  bottom: 0;
+  width: var(--stroke);
+  background: repeating-linear-gradient(to bottom, currentColor 0 5px, transparent 5px 8px);
+}
+.marginEdge.horizontal:before {
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  height: var(--stroke);
+  background: repeating-linear-gradient(to right, currentColor 0 5px, transparent 5px 8px);
+}
+.marginEdge.vertical:after {
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  background:
+    linear-gradient(currentColor, currentColor) center/2px 13px no-repeat,
+    white;
+}
+.marginEdge.horizontal:after {
+  left: 50%;
+  top: 50%;
+  height: 8px;
+  width: 26px;
+  transform: translate(-50%, -50%);
+  background:
+    linear-gradient(currentColor, currentColor) center/13px 2px no-repeat,
+    white;
+}
+#edge-left:after {
+  margin-left: -4px;
+}
+#edge-right:after {
+  margin-left: 4px;
+}
+#edge-top:after {
+  margin-top: -4px;
+}
+#edge-bottom:after {
+  margin-top: 4px;
+}
+#marginGuides:not(.isDragging) .marginEdge:hover,
+.marginEdge:focus-visible,
+.marginEdge.grabbed {
+  --stroke: 1.6px;
+  --opacity: 1;
+  color: #02725b;
+  z-index: 1;
+}
+.marginEdge.grabbed::before,
+.marginEdge:focus-visible:before {
+  background: currentColor;
+}
+.marginEdge.grabbed::after,
+.marginEdge:focus-visible:after,
+.marginEdge:hover::after {
+  box-shadow:
+    0 0 0 3px #17866926,
+    0 1px 4px #143d3640;
+}
+#marginBubble {
+  position: absolute;
+  display: block;
+  box-shadow: 0 3px 12px #11383021;
+  z-index: 3;
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: #123f35;
+  color: white;
+  font:
+    600 12px/1.4 'Segoe UI',
+    'Microsoft YaHei UI',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  white-space: nowrap;
+}
+#page #inkMargs {
+  white-space: pre-line;
+  font-size: 12px;
+  color: #4b675e;
+  font-variant-numeric: tabular-nums;
+}
+#marginHeading {
+  margin: 9px 0 7px;
+  color: #1e463c;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+#marginHeading b {
+  margin-right: auto;
+  font-weight: 600;
+}
+#marginHeading button {
+  padding: 3px 5px;
+  min-height: 26px;
+  gap: 2px;
+  font-size: 12px;
+}
+#marginHelp {
+  color: #5b756a;
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 7px 0 12px;
+}
+.isPaged .marginPair label span {
+  width: 79px;
+}
+.isPaged .marginPair input[type='number'] {
+  font-variant-numeric: tabular-nums;
+}
+.isPaged #marginVertical {
+  margin-top: 7px;
+}
+.isPaged #page .paperPresets {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.isPaged #page .diagram {
+  margin-bottom: 8px;
+}
+#marginGuides[hidden],
+#marginTool[hidden],
+#marginBubble[hidden],
+#marginHeading[hidden],
+#marginVertical[hidden],
+#marginHelp[hidden] {
+  display: none !important;
+}
+@container preview (max-width:890px) {
+  .isPaged .toolbar #guideTool span {
+    display: none;
+  }
+  .isPaged #guideTool {
+    padding: 0;
+    width: 29px;
+  }
+  .isPaged .toolbar {
+    padding-inline: 9px;
+    gap: 3px;
+  }
+  .isPaged .toolbar .group {
+    gap: 1px;
+  }
+}
+@container preview (max-width:740px) {
+  #marginTool {
+    padding: 3px 6px;
+  }
+  .isPaged #rewrite {
+    padding: 4px 6px;
+  }
+  .isPaged .toolbar #rewrite span {
+    font-size: 0;
+  }
+  .isPaged .toolbar #rewrite span:after {
+    font-size: 12px;
+    content: '换写法';
+  }
+}
+@container preview (max-width:610px) {
+  .isPaged #marginTool {
+    width: 29px;
+    padding: 0;
+    gap: 0;
+  }
+  .isPaged #marginTool span,
+  .isPaged .toolbar #guideTool,
+  .isPaged .toolbar #rewrite span {
+    display: none;
+  }
+  .isPaged .toolbar {
+    padding-inline: 5px;
+  }
+  .isPaged .toolbar .group {
+    gap: 0;
+  }
+}
+@container preview (max-width:420px) {
+  .isPaged .toolbar #backSeed,
+  .isPaged .toolbar #zoomFit {
+    display: none;
+  }
+}
+@container preview (max-width:350px) {
+  .isPaged .toolbar #focusMode {
+    display: none;
+  }
+  .isPaged .toolbar {
+    padding-inline: 2px;
+    gap: 0;
+  }
+}
+@media (pointer: coarse) {
+  .marginEdge.horizontal {
+    height: 21px;
+  }
+  .marginEdge.vertical {
+    width: 21px;
+  }
+}
+@media print {
+  #marginGuides,
+  #marginBubble {
+    display: none !important;
+  }
+}
+
+#baseArea > summary {
+  display: none;
+}
+.isPaged #baseArea > summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  line-height: 30px;
+  color: #405d53;
+  font-weight: 550;
+}
+.isPaged #baseArea {
+  margin: 8px 0 13px;
+}
+#baseMeasure {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: #61776d;
+}
+#baseArea > summary .ic {
+  width: 14px;
+  height: 14px;
+  color: #638479;
+  transform: rotate(90deg);
+}
+#baseArea[open] > summary .ic {
+  transform: rotate(-90deg);
+}
+.isPaged #page #baseArea .paperPresets {
+  padding-top: 6px;
+  border: 0;
+}
+.isPaged #page #marginHelp {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 6px;
+}
+#baseNote {
+  padding-bottom: 7px;
+}
+.isPaged #marginHelp {
+  line-height: 1.65;
+}
